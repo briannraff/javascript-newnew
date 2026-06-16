@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas JavaScript - Bidang Informatika</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .kotak-tugas {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .info-materi {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .hasil-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 18px;
+        }
+        .lulus {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .remedial {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kotak-tugas">
+        <h2>Tugas Praktik JavaScript</h2>
+        <div class="info-materi">
+            <strong>Pilihan Bidang:</strong> Informatika<br>
+            <strong>Studi Kasus:</strong> Cek Kelulusan Ujian Algoritma
+        </div>
+        
+        <p>Nama Siswa: <strong>Rian</strong></p>
+        <p>Nilai Ujian Coding: <strong id="nilai-tampil"></strong></p>
+        <p>Standar Kelulusan (KKM): <strong>75</strong></p>
+        
+        <!-- Tempat menampilkan hasil keputusan IF Condition -->
+        <div id="box-status" class="hasil-box"></div>
+    </div>
+
+    <!-- INTERNAL JAVASCRIPT (Sesuai Perintah) -->
+    <script>
+        // 1. JS VARIABLES (Materi W3Schools)
+        // Membuat variabel untuk menyimpan data nilai dan status
+        let nilaiUjian = 82; 
+        let statusKelulusan;
+
+        // Menampilkan angka nilai ke halaman web
+        document.getElementById("nilai-tampil").innerHTML = nilaiUjian;
+
+        // 2 & 3. JS OPERATORS & IF CONDITIONS (Materi W3Schools)
+        // Menggunakan operator perbandingan lebih besar atau sama dengan (>=)
+        if (nilaiUjian >= 75) {
+            
+            // Jika kondisi BENAR (True), variabel diisi teks lulus
+            statusKelulusan = "STATUS: LULUS (Kompeten)";
+            
+            // Mengubah tampilan kotak menjadi warna hijau
+            document.getElementById("box-status").className += " lulus";
+            
+        } else {
+            
+            // Jika kondisi SALAH (False), variabel diisi teks remedial
+            statusKelulusan = "STATUS: REMEDIAL (Belum Kompeten)";
+            
+            // Mengubah tampilan kotak menjadi warna merah
+            document.getElementById("box-status").className += " remedial";
+            
+        }
+
+        // Menampilkan hasil akhir dari variabel statusKelulusan ke HTML
+        document.getElementById("box-status").innerHTML = statusKelulusan;
+    </script>
+
+</body>
+</html>
